@@ -1,0 +1,17 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { missoes } from "../../../content/missoes";
+import { Cabecalho } from "../../../components/Cabecalho";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return missoes.map(m => ({ id: String(m.id) }));
+}
+export default async function Missao({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const missao = missoes.find(m => String(m.id) === id);
+  if (!missao) notFound();
+  return <><Cabecalho/><main><section className="card"><span className="tag">Missão {id} · {missao.nivel}</span>
+    <h1>{missao.titulo}</h1><p className="lead">{missao.tema}</p><Link href="/missoes">Voltar às missões</Link>
+  </section></main></>;
+}

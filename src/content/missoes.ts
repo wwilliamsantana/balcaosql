@@ -1,0 +1,10 @@
+export const missoes = [
+  { id:1, nivel:"Fácil", titulo:"Quantas vendas a loja registrou?", tema:"COUNT" },
+  { id:2, nivel:"Fácil", titulo:"Os 5 produtos mais caros", tema:"Conversão de texto, ORDER BY" },
+  { id:3, nivel:"Fácil", titulo:"Por onde a loja mais vende?", tema:"GROUP BY, nulos" },
+  { id:4, nivel:"Médio", titulo:"Quantas categorias existem de verdade?", tema:"TRIM, LOWER, DISTINCT" },
+  { id:5, nivel:"Médio", titulo:"Cadastros com o mesmo telefone", tema:"HAVING" },
+  { id:6, nivel:"Difícil", titulo:"Faturamento por mês", tema:"CTE, datas, JOIN" },
+  { id:7, nivel:"Difícil", titulo:"Qual produto dá prejuízo?", tema:"Agregação com custo" },
+  { id:8, nivel:"Difícil", titulo:"Clientes sumidos há mais de 90 dias", tema:"LEFT JOIN, datas" },
+];
