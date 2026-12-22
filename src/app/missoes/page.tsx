@@ -4,7 +4,7 @@ import { missoes } from "../../content/missoes";
 
 export default function Lista() {
   return <><Cabecalho lista/><main><h1 className="sr-only">Missões</h1>
-    <section className="dark banner spread"><div>Comece por aqui · Missão 1<h2>{missoes[0].titulo}</h2></div>
+    <section className="banner spread"><div>Comece por aqui · Missão 1<h2>{missoes[0].titulo}</h2></div>
       <Link className="cta" href="/missoes/1">Resolver missão</Link></section>
     <div className="grid">{["Fácil","Médio","Difícil"].map(nivel => {
       const grupo = missoes.filter(m => m.nivel === nivel);
@@ -15,3 +15,4 @@ export default function Lista() {
     })}</div>
   </main></>;
 }
+

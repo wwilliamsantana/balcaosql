@@ -11,7 +11,8 @@ export default async function Missao({ params }: { params: Promise<{ id: string 
   const { id } = await params;
   const missao = missoes.find(m => String(m.id) === id);
   if (!missao) notFound();
-  return <><Cabecalho/><main><section className="card"><span className="tag">Missão {id} · {missao.nivel}</span>
+  return <><Cabecalho/><main><section className="mission-detail"><span className="tag">Missão {id} · {missao.nivel}</span>
     <h1>{missao.titulo}</h1><p className="lead">{missao.tema}</p><Link href="/missoes">Voltar às missões</Link>
   </section></main></>;
 }
+
