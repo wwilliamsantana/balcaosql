@@ -1,20 +1,25 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
 
 :root {
-  --paper: #faf8f5;
-  --surface: #fffdfb;
-  --wash: #efeaf2;
-  --ink: #302b36;
-  --muted: #655f69;
-  --line: #ded8dc;
-  --accent: #674569;
-  --accent-hover: #503451;
-  --query-surface: #393343;
-  --query-ink: #faf5f1;
-  --query-line: #635b6b;
-  --keyword: #d7baff;
-  --loss: #ffb799;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --paper: #f3f5f4;
+  --surface: #ffffff;
+  --wash: #edf2ef;
+  --ink: #14201d;
+  --muted: #48544f;
+  --line: #d5ddda;
+  --accent: #ffd45c;
+  --accent-hover: #ffcb3d;
+  --query-surface: var(--ink);
+  --query-ink: #eff4f2;
+  --query-line: #3b4944;
+  --keyword: #9db8ff;
+  --loss: #ffad9f;
+  --heading: "Space Grotesk Variable", system-ui, sans-serif;
+  --body: "Inter Variable", system-ui, sans-serif;
+  --link: #204aca;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --width: 70rem;
 }
@@ -22,7 +27,7 @@
 body {
   background: var(--paper);
   color: var(--ink);
-  font: 400 1rem/1.6 system-ui, sans-serif;
+  font: 400 1rem/1.6 var(--body);
 }
 
 header, .spread, .actions {
@@ -41,7 +46,7 @@ header {
   font-size: .875rem;
 }
 
-a { color: var(--accent); text-underline-offset: .24em; }
+a { color: var(--link); text-underline-offset: .24em; }
 header a, .mission-detail a {
   display: inline-flex;
   align-items: center;
@@ -50,7 +55,7 @@ header a, .mission-detail a {
 }
 .brand {
   color: var(--ink);
-  font: 1.5rem var(--serif);
+  font: 600 1.25rem var(--heading);
   letter-spacing: -.045em;
   text-decoration: none;
 }
@@ -69,9 +74,9 @@ main {
   padding-block: 1rem clamp(2.5rem, 6vw, 5rem);
 }
 
-h1, h2, .quote {
-  font-family: var(--serif);
-  font-weight: 400;
+h1, h2, h3 {
+  font-family: var(--heading);
+  font-weight: 550;
   line-height: 1.15;
   text-wrap: balance;
 }
@@ -87,9 +92,9 @@ h3 { margin-block: .45rem .25rem; font-size: 1.05rem; font-weight: 500; line-hei
 .lead { max-width: 51ch; margin-bottom: 1.5rem; color: var(--muted); line-height: 1.7; }
 
 .tag, .quote strong {
-  color: var(--accent);
-  font: 550 .75rem/1.5 system-ui, sans-serif;
-  letter-spacing: .06em;
+  color: var(--ink);
+  font: 550 .8125rem/1.5 var(--body);
+  letter-spacing: .01em;
 }
 
 .cta {
@@ -99,7 +104,7 @@ h3 { margin-block: .45rem .25rem; font-size: 1.05rem; font-weight: 500; line-hei
   padding: .55rem 1.15rem;
   border-radius: .5rem;
   background: var(--accent);
-  color: white;
+  color: var(--ink);
   font-size: .9rem;
   font-weight: 500;
   text-decoration: none;
@@ -120,12 +125,13 @@ h3 { margin-block: .45rem .25rem; font-size: 1.05rem; font-weight: 500; line-hei
   background: var(--wash);
 }
 
-.quote { max-width: 25ch; font-size: clamp(1.4rem, 2vw, 1.75rem); }
+.quote { padding: .9rem 1.1rem; border-radius: .5rem; background: var(--surface); color: var(--ink); font-size: 1rem; line-height: 1.55; }
 .query-preview { background: var(--query-surface); color: var(--query-ink); }
-.quote strong { display: block; margin-bottom: .6rem; color: #d2c5d8; }
+.quote strong { font-size: inherit; font-weight: 600; }
+.tag { display: inline-block; padding: .2rem .65rem; border-radius: .25rem; background: var(--accent); }
 
 pre, code {
-  font: .85rem/1.7 ui-monospace, Consolas, monospace;
+  font: .875rem/1.7 "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -141,13 +147,14 @@ pre {
 .examples { border-top: 1px solid var(--line); padding-top: 1.5rem; }
 .examples strong { font-size: .94rem; font-weight: 500; }
 .examples code { color: var(--muted); }
-.banner { color: var(--muted); font-size: .85rem; }
-.banner h2 { color: var(--ink); margin-top: .4rem; }
+.banner { background: var(--ink); color: #c2ceca; font-size: .85rem; }
+.banner h2 { color: var(--query-ink); margin-top: .4rem; }
 .banner .cta { flex-shrink: 0; }
 .group { margin-block: 2rem .65rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); font-size: 1.5rem; }
-.group small, .card small, .card p { color: var(--muted); font: 400 .8125rem/1.5 system-ui, sans-serif; letter-spacing: normal; }
+.group small, .card small, .card p { color: var(--muted); font: 400 .8125rem/1.5 var(--body); letter-spacing: normal; }
 
 a.card {
+  background: var(--surface);
   display: block;
   border-bottom: 1px solid var(--line);
   padding: 1rem .4rem;
@@ -164,7 +171,7 @@ a.card {
   border-radius: .75rem;
 }
 
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
   .cta:hover { background: var(--accent-hover); }
   a.card:hover { background: var(--wash); }
