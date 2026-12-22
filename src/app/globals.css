@@ -1,13 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #faf9f6;
-  --surface: #fffefa;
-  --wash: #edf1e9;
-  --ink: #303a33;
-  --muted: #60695f;
-  --line: #d9ded4;
-  --accent: #45634e;
+  --paper: #faf8f5;
+  --surface: #fffdfb;
+  --wash: #efeaf2;
+  --ink: #302b36;
+  --muted: #655f69;
+  --line: #ded8dc;
+  --accent: #674569;
+  --accent-hover: #503451;
+  --query-surface: #393343;
+  --query-ink: #faf5f1;
+  --query-line: #635b6b;
+  --keyword: #d7baff;
+  --loss: #ffb799;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --width: 70rem;
@@ -27,6 +33,7 @@ header, .spread, .actions {
 }
 
 header {
+  background: var(--surface);
   min-height: 4.25rem;
   padding-inline: max(var(--gutter), calc((100% - var(--width)) / 2 + var(--gutter)));
   border-bottom: 1px solid var(--line);
@@ -114,7 +121,8 @@ h3 { margin-block: .45rem .25rem; font-size: 1.05rem; font-weight: 500; line-hei
 }
 
 .quote { max-width: 25ch; font-size: clamp(1.4rem, 2vw, 1.75rem); }
-.quote strong { display: block; margin-bottom: .6rem; }
+.query-preview { background: var(--query-surface); color: var(--query-ink); }
+.quote strong { display: block; margin-bottom: .6rem; color: #d2c5d8; }
 
 pre, code {
   font: .85rem/1.7 ui-monospace, Consolas, monospace;
@@ -124,10 +132,10 @@ pre, code {
 pre {
   margin-block: 1.25rem .85rem;
   padding-block: 1rem;
-  border-block: 1px solid #cdd6c9;
+  border-block: 1px solid var(--query-line);
 }
-pre b { color: var(--accent); font-weight: 600; }
-.sample span { color: #935840; }
+.query-preview pre b { color: var(--keyword); font-weight: 600; }
+.sample span { color: var(--loss); }
 
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .examples { border-top: 1px solid var(--line); padding-top: 1.5rem; }
@@ -158,7 +166,7 @@ a.card {
 
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
-  .cta:hover { background: #354e3c; }
+  .cta:hover { background: var(--accent-hover); }
   a.card:hover { background: var(--wash); }
 }
 
