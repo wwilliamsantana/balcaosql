@@ -1,2 +1,3 @@
 import next from "eslint-config-next/core-web-vitals";
-export default next;
+const config = [...next, { ignores: ["public/duckdb/**"] }];
+export default config;

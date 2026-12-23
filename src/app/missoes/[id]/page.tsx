@@ -1,3 +1,4 @@
+import { AmostraBanco } from "../../../components/AmostraBanco";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { missoes } from "../../../content/missoes";
@@ -12,7 +13,8 @@ export default async function Missao({ params }: { params: Promise<{ id: string 
   const missao = missoes.find(m => String(m.id) === id);
   if (!missao) notFound();
   return <><Cabecalho/><main><section className="mission-detail"><span className="tag">Missão {id} · {missao.nivel}</span>
-    <h1>{missao.titulo}</h1><p className="lead">{missao.tema}</p><Link href="/missoes">Voltar às missões</Link>
+    <h1>{missao.titulo}</h1><p className="lead">{missao.tema}</p><AmostraBanco/><Link href="/missoes">Voltar às missões</Link>
   </section></main></>;
 }
+
 
