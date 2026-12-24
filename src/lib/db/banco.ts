@@ -3,10 +3,14 @@ import type { AsyncDuckDBConnection } from "@duckdb/duckdb-wasm";
 import { esquemas } from "./esquemas";
 async function iniciarBanco() {
   const duckdb = await import("@duckdb/duckdb-wasm");
-  const worker = new Worker("/duckdb/duckdb-browser-mvp.worker.js");
+  const bundle = await duckdb.selectBundle({
+    mvp: { mainModule: "/duckdb/duckdb-mvp.wasm", mainWorker: "/duckdb/duckdb-browser-mvp.worker.js" },
+    eh: { mainModule: "/duckdb/duckdb-eh.wasm", mainWorker: "/duckdb/duckdb-browser-eh.worker.js" },
+  });
+  const worker = new Worker(bundle.mainWorker!);
   const banco = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
   try {
-    await banco.instantiate("/duckdb/duckdb-mvp.wasm");
+    await banco.instantiate(bundle.mainModule);
     const conexao = await banco.connect();
     for (const [nome, esquema] of Object.entries(esquemas)) {
       const arquivo = nome + ".csv";
@@ -32,4 +36,5 @@ export function conectarBanco() {
   });
   return inicializacao;
 }
+
 
