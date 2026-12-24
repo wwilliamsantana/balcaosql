@@ -184,3 +184,20 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   .group { margin-top: 1rem; }
   .examples { gap: 1rem; }
 }
+
+.bancada { max-width: 90rem; display: grid; grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr); gap: 1.25rem; align-items: start; padding-block: 1.5rem; }
+.bancada aside, .area-sql { display: grid; gap: 1rem; min-width: 0; }
+.painel { min-width: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); }
+.painel h1 { font-size: 1.65rem; }
+.painel h2 { font-size: 1.25rem; margin-bottom: .75rem; }
+.painel a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+.painel details, .rolagem { font: .875rem/1.6 "JetBrains Mono Variable", monospace; }
+.painel summary { cursor: pointer; padding-block: .7rem; }
+.painel li { color: var(--muted); }
+.editor-sql { padding: 1.25rem; background: var(--ink); border-radius: .75rem; color: var(--query-ink); }
+.comandos { display: flex; gap: 1rem; align-items: center; justify-content: flex-end; }
+.comandos button:disabled { opacity: .6; }
+.rolagem { overflow-x: auto; }
+.rolagem table { width: 100%; margin-top: .75rem; text-align: left; }
+.rolagem :is(th, td) { white-space: pre; padding: .5rem; border-bottom: 1px solid var(--line); }
+@media (max-width: 46rem) { .bancada { grid-template-columns: minmax(0, 1fr); } }
