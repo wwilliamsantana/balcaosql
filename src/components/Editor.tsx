@@ -8,9 +8,10 @@ import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { tags } from "@lezer/highlight";
 import { conectarBanco } from "../lib/db/banco";
 import { consultar, type Resultado } from "../lib/db/consultar";
+import { corrigir } from "../lib/corretor/corrigir";
 import { TabelaResultado } from "./TabelaResultado";
 
-export function Editor() {
+export function Editor({ missao, referencia }: { missao: number; referencia: string }) {
   const host = useRef<HTMLDivElement>(null);
   const editor = useRef<EditorView | null>(null);
   const acao = useRef<HTMLButtonElement>(null);
@@ -18,6 +19,7 @@ export function Editor() {
   const [tentativa, repetir] = useState(0);
   const [ocupado, setOcupado] = useState(false);
   const [resultado, setResultado] = useState<Resultado>();
+  const [correcao, setCorrecao] = useState<Awaited<ReturnType<typeof corrigir>>>();
   const [erro, setErro] = useState("");
 
   useEffect(() => {
@@ -47,22 +49,33 @@ export function Editor() {
     return () => { editor.current = null; view.destroy(); };
   }, []);
 
-  async function executar() {
+  async function executar(enviar: boolean) {
     if (!editor.current || ocupado) return;
-    setOcupado(true); setErro(""); setResultado(undefined);
-    try { setResultado(await consultar(editor.current.state.doc.toString())); }
+    setOcupado(true); setErro(""); setCorrecao(undefined);
+    setResultado(undefined);
+    try {
+      const consulta = editor.current.state.doc.toString();
+      if (enviar) setCorrecao(await corrigir(consulta, referencia, missao));
+      else setResultado(await consultar(consulta));
+    }
     catch (e) { setErro(e instanceof Error ? e.message : String(e)); }
     finally { setOcupado(false); }
   }
 
   return <div className="area-sql"><section className="editor-sql" aria-label="Editor SQL">
     <div ref={host}/><div className="comandos"><small>Ctrl / ⌘ + Enter</small>
-      <button ref={acao} className="cta" disabled={banco !== "pronto" || ocupado} onClick={executar}>Executar</button></div>
+      <button ref={acao} className="cta" disabled={banco !== "pronto" || ocupado} onClick={() => executar(false)}>Executar</button>
+      <button className="cta" disabled={banco !== "pronto" || ocupado} onClick={() => executar(true)}>Enviar resposta</button></div>
   </section><section className="painel" aria-live="polite"><h2>Resultado</h2>
     {banco === "falhou" ? <><p>Não foi possível preparar os dados da loja.</p>
       <button className="cta" onClick={() => { setBanco("carregando"); repetir(n => n + 1); }}>Tentar de novo</button></>
       : banco === "carregando" ? <p>Preparando os dados da loja...</p>
       : ocupado ? <p>Executando consulta...</p> : erro ? <><p>A consulta não rodou. Confira os nomes e a pontuação.</p><pre>{erro}</pre></>
       : resultado ? <TabelaResultado resultado={resultado}/> : <p>Execute uma consulta para ver as linhas aqui.</p>}
-  </section></div>;
+  </section><div aria-live="polite">
+    {correcao && <section className="painel"><h2>{correcao.correta ? "Resposta correta! Objetivo alcançado." : "Revise sua resposta"}</h2>
+      {!correcao.correta && <><p>{correcao.mensagem}</p>{correcao.detalhe && <pre>{correcao.detalhe}</pre>}</>}
+    </section>}
+  </div></div>;
 }
+
