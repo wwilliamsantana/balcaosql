@@ -8,6 +8,8 @@ import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { tags } from "@lezer/highlight";
 import { conectarBanco } from "../lib/db/banco";
 import { consultar, type Resultado } from "../lib/db/consultar";
+import Link from "next/link";
+import { consultaInicial, lerMissao, salvarMissao } from "../hooks/useProgresso";
 import { corrigir } from "../lib/corretor/corrigir";
 import { TabelaResultado } from "./TabelaResultado";
 
@@ -30,10 +32,13 @@ export function Editor({ missao, referencia }: { missao: number; referencia: str
   }, [tentativa]);
 
   useEffect(() => {
+    const progresso = lerMissao(missao);
     const view = new EditorView({
       parent: host.current!,
-      doc: "SELECT *\nFROM vendas\nLIMIT 5;",
-      extensions: [sql(), history(), EditorView.lineWrapping,
+      doc: progresso?.ultimaConsulta ?? consultaInicial,
+      extensions: [EditorView.updateListener.of(atualizacao => {
+        if (atualizacao.docChanged) salvarMissao(missao, { ultimaConsulta: atualizacao.state.doc.toString() });
+      }), sql(), history(), EditorView.lineWrapping,
         EditorView.contentAttributes.of({ "aria-label": "Consulta SQL" }),
         keymap.of([{ key: "Mod-Enter", run: () => { acao.current?.click(); return true; } },
           ...defaultKeymap, ...historyKeymap]),
@@ -47,7 +52,7 @@ export function Editor({ missao, referencia }: { missao: number; referencia: str
     });
     editor.current = view;
     return () => { editor.current = null; view.destroy(); };
-  }, []);
+  }, [missao]);
 
   async function executar(enviar: boolean) {
     if (!editor.current || ocupado) return;
@@ -55,7 +60,11 @@ export function Editor({ missao, referencia }: { missao: number; referencia: str
     setResultado(undefined);
     try {
       const consulta = editor.current.state.doc.toString();
-      if (enviar) setCorrecao(await corrigir(consulta, referencia, missao));
+      if (enviar) {
+        const avaliacao = await corrigir(consulta, referencia, missao);
+        if (avaliacao.correta) salvarMissao(missao, { concluida: true });
+        setCorrecao(avaliacao);
+      }
       else setResultado(await consultar(consulta));
     }
     catch (e) { setErro(e instanceof Error ? e.message : String(e)); }
@@ -74,8 +83,12 @@ export function Editor({ missao, referencia }: { missao: number; referencia: str
       : resultado ? <TabelaResultado resultado={resultado}/> : <p>Execute uma consulta para ver as linhas aqui.</p>}
   </section><div aria-live="polite">
     {correcao && <section className="painel"><h2>{correcao.correta ? "Resposta correta! Objetivo alcançado." : "Revise sua resposta"}</h2>
+      {correcao.correta && <Link href={missao < 8 ? `/missoes/${missao + 1}` : "/missoes"}>{missao < 8 ? "Próxima missão" : "Ver missões"}</Link>}
       {!correcao.correta && <><p>{correcao.mensagem}</p>{correcao.detalhe && <pre>{correcao.detalhe}</pre>}</>}
     </section>}
   </div></div>;
 }
+
+
+
 
