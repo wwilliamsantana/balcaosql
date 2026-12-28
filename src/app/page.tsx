@@ -2,7 +2,7 @@ import { Comecar } from "../components/Comecar";
 import { Cabecalho } from "../components/Cabecalho";
 
 export default function Inicio() {
-  return <><Cabecalho/><main>
+  return <><Cabecalho/><main id="conteudo" tabIndex={-1}>
     <section className="hero"><div>
       <span className="tag">Treino de SQL no navegador</span>
       <h1>Ajude o dono da loja a entender os próprios dados.</h1>
@@ -18,5 +18,3 @@ export default function Inicio() {
     ].map(([titulo, exemplo]) => <article className="card" key={titulo}><strong>{titulo}</strong><br/><code>{exemplo}</code></article>)}</section>
   </main></>;
 }
-
-

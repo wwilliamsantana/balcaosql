@@ -72,7 +72,7 @@ export function Editor({ missao, referencia }: { missao: number; referencia: str
   }
 
   return <div className="area-sql"><section className="editor-sql" aria-label="Editor SQL">
-    <div ref={host}/><div className="comandos"><small>Ctrl / ⌘ + Enter</small>
+    <div ref={host}/><div className="comandos"><small><kbd>Ctrl / ⌘ + Enter</kbd></small>
       <button ref={acao} className="cta" disabled={banco !== "pronto" || ocupado} onClick={() => executar(false)}>Executar</button>
       <button className="cta" disabled={banco !== "pronto" || ocupado} onClick={() => executar(true)}>Enviar resposta</button></div>
   </section><section className="painel" aria-live="polite"><h2>Resultado</h2>
@@ -82,13 +82,9 @@ export function Editor({ missao, referencia }: { missao: number; referencia: str
       : ocupado ? <p>Executando consulta...</p> : erro ? <><p>A consulta não rodou. Confira os nomes e a pontuação.</p><pre>{erro}</pre></>
       : resultado ? <TabelaResultado resultado={resultado}/> : <p>Execute uma consulta para ver as linhas aqui.</p>}
   </section><div aria-live="polite">
-    {correcao && <section className="painel"><h2>{correcao.correta ? "Resposta correta! Objetivo alcançado." : "Revise sua resposta"}</h2>
+    {correcao && <section className={correcao.correta ? "painel sucesso" : "painel"}><h2>{correcao.correta ? "Resposta correta! Objetivo alcançado." : "Revise sua resposta"}</h2>
       {correcao.correta && <Link href={missao < 8 ? `/missoes/${missao + 1}` : "/missoes"}>{missao < 8 ? "Próxima missão" : "Ver missões"}</Link>}
       {!correcao.correta && <><p>{correcao.mensagem}</p>{correcao.detalhe && <pre>{correcao.detalhe}</pre>}</>}
     </section>}
   </div></div>;
 }
-
-
-
-

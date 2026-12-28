@@ -8,7 +8,7 @@ export default function Lista() {
   const progresso = useProgresso();
   const concluidas = missoes.filter(m => progresso[m.id]?.concluida).length;
   const proxima = missoes.find(m => !progresso[m.id]?.concluida);
-  return <><Cabecalho concluidas={concluidas}/><main><h1 className="sr-only">Missões</h1>
+  return <><Cabecalho concluidas={concluidas}/><main id="conteudo" tabIndex={-1}><h1 className="sr-only">Missões</h1>
     <section className="banner spread">{proxima ? <><div>{concluidas ? "Continue de onde parou" : "Comece por aqui"} · Missão {proxima.id}<h2>{proxima.titulo}</h2></div><Link className="cta" href={`/missoes/${proxima.id}`}>Resolver missão</Link></> : <h2>Todas as missões concluídas!</h2>}</section>
     <div className="grid">{["Fácil","Médio","Difícil"].map(nivel => {
       const grupo = missoes.filter(m => m.nivel === nivel);
@@ -19,5 +19,3 @@ export default function Lista() {
     })}</div>
   </main></>;
 }
-
-

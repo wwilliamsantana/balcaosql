@@ -202,3 +202,26 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .rolagem :is(th, td) { white-space: pre; padding: .5rem; border-bottom: 1px solid var(--line); }
 @media (max-width: 46rem) { .bancada { grid-template-columns: minmax(0, 1fr); } }
 .comandos { flex-wrap: wrap; }
+
+.pular {
+  position: absolute;
+  inset-block-start: .5rem;
+  inset-inline-start: .5rem;
+  z-index: 1;
+  padding-inline: .75rem;
+  background: var(--surface);
+  border-radius: .5rem;
+}
+.pular:not(:focus) { clip-path: inset(50%); }
+:where(button, summary, .rolagem, .cm-content):focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+.editor-sql :where(button, .cm-content):focus-visible { outline-color: var(--keyword); }
+.painel.sucesso { background: #e2f2e8; border-color: #1d6b41; }
+@media (max-width: 30rem) {
+  .bancada { padding-inline: 1rem; }
+  .editor-sql, .painel { padding: 1rem; }
+  .comandos small { display: none; }
+  .comandos button { flex: 1 1 auto; justify-content: center; }
+}
