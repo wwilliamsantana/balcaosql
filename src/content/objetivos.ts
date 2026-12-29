@@ -1,3 +1,5 @@
+import { novosDesafios } from "./novosDesafios";
+
 export const objetivos = [
   {
     "objetivo": "Quantas vendas a loja registrou?",
@@ -38,5 +40,7 @@ export const objetivos = [
     "objetivo": "Quem não compra há mais de 90 dias em 31/12/2026, incluindo quem nunca comprou? Um telefone = um cliente",
     "colunas": "telefone",
     "referencia": "WITH compras AS (\n  SELECT c.telefone, MAX(COALESCE(TRY_STRPTIME(v.data_venda, '%Y-%m-%d'),\n                                  TRY_STRPTIME(v.data_venda, '%d/%m/%Y'))) AS ultima\n  FROM clientes c LEFT JOIN vendas v USING (id_cliente)\n  GROUP BY c.telefone)\nSELECT telefone FROM compras\nWHERE ultima IS NULL OR ultima < DATE '2026-12-31' - INTERVAL 90 DAY;"
-  }
+  },
+  ...novosDesafios,
 ];
+

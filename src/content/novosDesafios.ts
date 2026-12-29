@@ -1,0 +1,122 @@
+export const novosDesafios = [
+  {
+    "id": 9,
+    "nivel": "Fácil",
+    "titulo": "Vendas pelo canal online",
+    "tema": "WHERE, COUNT",
+    "objetivo": "Conte apenas as vendas cujo canal é online.",
+    "colunas": "total",
+    "referencia": "SELECT COUNT(*) FROM vendas WHERE canal = 'online';",
+    "raciocinio": "Filtre as linhas antes de contar.",
+    "comandos": "WHERE, COUNT(*)",
+    "esqueleto": "SELECT COUNT(*) FROM vendas WHERE ___;"
+  },
+  {
+    "id": 10,
+    "nivel": "Médio",
+    "titulo": "Vendas por cidade",
+    "tema": "JOIN, GROUP BY",
+    "objetivo": "Conte as vendas por cidade informada, excluindo cidades vazias ou nulas.",
+    "colunas": "cidade, total",
+    "referencia": "SELECT TRIM(c.cidade), COUNT(*) FROM vendas v JOIN clientes c USING (id_cliente) WHERE NULLIF(TRIM(c.cidade), '') IS NOT NULL GROUP BY 1;",
+    "raciocinio": "Cada venda tem um cadastro de cliente.",
+    "comandos": "JOIN, TRIM, NULLIF, GROUP BY",
+    "esqueleto": "SELECT TRIM(c.cidade), COUNT(*) FROM vendas v JOIN clientes c USING (___) WHERE ___ GROUP BY 1;"
+  },
+  {
+    "id": 11,
+    "nivel": "Médio",
+    "titulo": "Um item por registro",
+    "tema": "DISTINCT, CTE, SUM",
+    "objetivo": "Some as unidades vendidas depois de remover linhas de itens idênticas.",
+    "colunas": "unidades",
+    "referencia": "WITH itens AS (SELECT DISTINCT * FROM itens_venda) SELECT SUM(quantidade) FROM itens;",
+    "raciocinio": "Remova duplicatas antes de somar.",
+    "comandos": "WITH, DISTINCT, SUM",
+    "esqueleto": "WITH itens AS (SELECT ___ * FROM itens_venda) SELECT ___ FROM itens;"
+  },
+  {
+    "id": 12,
+    "nivel": "Difícil",
+    "titulo": "Clientes que nunca compraram",
+    "tema": "LEFT JOIN, HAVING",
+    "objetivo": "Liste os telefones sem nenhuma compra, considerando todos os cadastros com o mesmo telefone.",
+    "colunas": "telefone",
+    "referencia": "SELECT c.telefone FROM clientes c LEFT JOIN vendas v USING (id_cliente) GROUP BY c.telefone HAVING COUNT(v.id_venda) = 0;",
+    "raciocinio": "Preserve os cadastros sem vendas e conte apenas IDs de venda.",
+    "comandos": "LEFT JOIN, COUNT(coluna), HAVING",
+    "esqueleto": "SELECT c.telefone FROM clientes c LEFT JOIN vendas v USING (___) GROUP BY ___ HAVING COUNT(___) = 0;"
+  },
+  {
+    "id": 13,
+    "nivel": "Difícil",
+    "titulo": "Receita de cada categoria",
+    "tema": "JOIN, normalização, SUM",
+    "objetivo": "Calcule a receita por categoria normalizada em minúsculas e sem espaços nas pontas. Ignore linhas de itens duplicadas.",
+    "colunas": "categoria, receita",
+    "referencia": "WITH itens AS (SELECT DISTINCT * FROM itens_venda) SELECT LOWER(TRIM(p.categoria)), SUM(i.quantidade * CAST(REPLACE(i.preco_unitario, ',', '.') AS DECIMAL(10,2))) FROM itens i JOIN produtos p USING (id_produto) GROUP BY 1;",
+    "raciocinio": "Normalize antes de agrupar e use o preço vendido.",
+    "comandos": "DISTINCT, JOIN, LOWER, TRIM, SUM",
+    "esqueleto": "WITH itens AS (SELECT DISTINCT * FROM itens_venda) SELECT ___, SUM(quantidade * ___) FROM itens JOIN produtos USING (___) GROUP BY 1;"
+  },
+  {
+    "id": 14,
+    "nivel": "Difícil",
+    "titulo": "Receita online e da loja em uma linha",
+    "tema": "Agregação condicional",
+    "objetivo": "Retorne uma linha com a receita do canal online e da loja, nessa ordem. Ignore itens duplicados.",
+    "colunas": "online, loja",
+    "referencia": "WITH itens AS (SELECT DISTINCT * FROM itens_venda), valores AS (SELECT v.canal, i.quantidade * CAST(REPLACE(i.preco_unitario, ',', '.') AS DECIMAL(10,2)) AS valor FROM itens i JOIN vendas v USING (id_venda)) SELECT SUM(CASE WHEN canal = 'online' THEN valor ELSE 0 END), SUM(CASE WHEN canal = 'loja' THEN valor ELSE 0 END) FROM valores;",
+    "raciocinio": "Cada venda contribui apenas para a coluna do próprio canal.",
+    "comandos": "CASE WHEN, SUM, CTE",
+    "esqueleto": "SELECT SUM(CASE WHEN canal = 'online' THEN valor ELSE 0 END), ___ FROM valores;"
+  },
+  {
+    "id": 15,
+    "nivel": "Difícil",
+    "titulo": "Clientes que compraram nos dois canais",
+    "tema": "COUNT DISTINCT, HAVING",
+    "objetivo": "Liste os telefones que fizeram compras tanto online quanto na loja, considerando todos os cadastros por telefone.",
+    "colunas": "telefone",
+    "referencia": "SELECT c.telefone FROM clientes c JOIN vendas v USING (id_cliente) WHERE v.canal IN ('online', 'loja') GROUP BY c.telefone HAVING COUNT(DISTINCT v.canal) = 2;",
+    "raciocinio": "Filtre os dois canais e verifique se ambos aparecem por telefone.",
+    "comandos": "IN, COUNT(DISTINCT), HAVING",
+    "esqueleto": "SELECT telefone FROM clientes JOIN vendas USING (id_cliente) WHERE canal IN (___) GROUP BY ___ HAVING COUNT(DISTINCT ___) = 2;"
+  },
+  {
+    "id": 16,
+    "nivel": "Difícil",
+    "titulo": "Produtos acima da média de vendas",
+    "tema": "Subconsulta, AVG",
+    "objetivo": "Some as unidades por produto com venda, descartando itens duplicados. Retorne o nome e o total dos produtos acima da média desses totais.",
+    "colunas": "nome, unidades",
+    "referencia": "WITH itens AS (SELECT DISTINCT * FROM itens_venda), totais AS (SELECT id_produto, SUM(quantidade) AS unidades FROM itens GROUP BY id_produto) SELECT p.nome, t.unidades FROM totais t JOIN produtos p USING (id_produto) WHERE t.unidades > (SELECT AVG(unidades) FROM totais);",
+    "raciocinio": "Calcule primeiro um total por produto, depois a média desses totais.",
+    "comandos": "CTE, AVG, subconsulta",
+    "esqueleto": "WITH totais AS (___) SELECT nome, unidades FROM totais JOIN produtos USING (id_produto) WHERE unidades > (SELECT ___ FROM totais);"
+  },
+  {
+    "id": 17,
+    "nivel": "Difícil",
+    "titulo": "Campeões de cada categoria",
+    "tema": "DENSE_RANK, PARTITION BY",
+    "objetivo": "Para cada categoria normalizada, liste os produtos que mais venderam em unidades, incluindo empates. Descarte itens duplicados.",
+    "colunas": "categoria, nome, unidades",
+    "referencia": "WITH itens AS (SELECT DISTINCT * FROM itens_venda), totais AS (SELECT LOWER(TRIM(p.categoria)) AS categoria, p.id_produto, p.nome, SUM(i.quantidade) AS unidades FROM itens i JOIN produtos p USING (id_produto) GROUP BY 1, 2, 3), ranking AS (SELECT *, DENSE_RANK() OVER (PARTITION BY categoria ORDER BY unidades DESC) AS posicao FROM totais) SELECT categoria, nome, unidades FROM ranking WHERE posicao = 1;",
+    "raciocinio": "Monte os totais por produto antes de classificar dentro de cada categoria.",
+    "comandos": "DENSE_RANK, OVER, PARTITION BY",
+    "esqueleto": "WITH totais AS (___), ranking AS (SELECT *, DENSE_RANK() OVER (PARTITION BY ___ ORDER BY ___ DESC) AS posicao FROM totais) SELECT categoria, nome, unidades FROM ranking WHERE ___;"
+  },
+  {
+    "id": 18,
+    "nivel": "Difícil",
+    "titulo": "Crescimento mês a mês",
+    "tema": "LAG, datas, CTE",
+    "objetivo": "Conte vendas por mês de 2026 e retorne o mês, o total e a diferença em relação ao mês anterior. Em janeiro, a diferença deve ser NULL.",
+    "colunas": "mes, total, variacao",
+    "referencia": "WITH meses AS (SELECT MONTH(COALESCE(TRY_STRPTIME(data_venda, '%Y-%m-%d'), TRY_STRPTIME(data_venda, '%d/%m/%Y'))) AS mes, COUNT(*) AS total FROM vendas GROUP BY 1) SELECT mes, total, total - LAG(total) OVER (ORDER BY mes) FROM meses;",
+    "raciocinio": "Calcule o total mensal antes de buscar o total anterior.",
+    "comandos": "TRY_STRPTIME, GROUP BY, LAG",
+    "esqueleto": "WITH meses AS (___) SELECT mes, total, total - LAG(___) OVER (ORDER BY ___) FROM meses;"
+  }
+];

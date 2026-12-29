@@ -1,3 +1,5 @@
+import { novosDesafios } from "./novosDesafios";
+
 export const dicas = [
   {
     "raciocinio": "Cada linha de vendas é uma venda. Conte as linhas.",
@@ -38,5 +40,7 @@ export const dicas = [
     "raciocinio": "Ache a última compra de cada telefone.",
     "comandos": "LEFT JOIN, MAX, GROUP BY, INTERVAL",
     "esqueleto": "WITH compras AS (\n  SELECT c.telefone, ___(COALESCE(TRY_STRPTIME(v.data_venda, '%Y-%m-%d'),\n                                  TRY_STRPTIME(v.data_venda, '%d/%m/%Y'))) AS ultima\n  FROM clientes c ___ JOIN vendas v USING (id_cliente)\n  GROUP BY ___)\nSELECT telefone FROM compras\nWHERE ultima IS NULL OR ultima < DATE '2026-12-31' - INTERVAL ___ DAY;"
-  }
+  },
+  ...novosDesafios,
 ];
+
