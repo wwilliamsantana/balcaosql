@@ -1,4 +1,5 @@
 "use client";
+import { missoes } from "../content/missoes";
 
 import { useEffect, useRef, useState } from "react";
 import { EditorView, keymap } from "@codemirror/view";
@@ -14,6 +15,7 @@ import { corrigir } from "../lib/corretor/corrigir";
 import { TabelaResultado } from "./TabelaResultado";
 
 export function Editor({ missao, referencia }: { missao: number; referencia: string }) {
+  const proxima = missoes[missoes.findIndex(item => item.id === missao) + 1];
   const host = useRef<HTMLDivElement>(null);
   const editor = useRef<EditorView | null>(null);
   const acao = useRef<HTMLButtonElement>(null);
@@ -83,8 +85,9 @@ export function Editor({ missao, referencia }: { missao: number; referencia: str
       : resultado ? <TabelaResultado resultado={resultado}/> : <p>Execute uma consulta para ver as linhas aqui.</p>}
   </section><div aria-live="polite">
     {correcao && <section className={correcao.correta ? "painel sucesso" : "painel"}><h2>{correcao.correta ? "Resposta correta! Objetivo alcançado." : "Revise sua resposta"}</h2>
-      {correcao.correta && <Link href={missao < 8 ? `/missoes/${missao + 1}` : "/missoes"}>{missao < 8 ? "Próxima missão" : "Ver missões"}</Link>}
+      {correcao.correta && <Link href={proxima ? `/missoes/${proxima.id}` : "/missoes"}>{proxima ? "Próxima missão" : "Ver missões"}</Link>}
       {!correcao.correta && <><p>{correcao.mensagem}</p>{correcao.detalhe && <pre>{correcao.detalhe}</pre>}</>}
     </section>}
   </div></div>;
 }
+

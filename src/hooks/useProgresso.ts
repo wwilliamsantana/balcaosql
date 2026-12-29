@@ -1,4 +1,5 @@
 "use client";
+import { missoes as catalogo } from "../content/missoes";
 
 import { useSyncExternalStore } from "react";
 
@@ -21,7 +22,7 @@ function interpretar(texto: string): Progresso {
     const dados = JSON.parse(texto);
     if (dados?.versao === 1 && dados.missoes && typeof dados.missoes === "object") {
       const missoes: Progresso["missoes"] = {};
-      for (let id = 1; id <= 8; id++) {
+      for (const { id } of catalogo) {
         const item = dados.missoes[id];
         if (!item) continue;
         const dicas = item.dicasAbertas;
@@ -58,5 +59,7 @@ export function salvarMissao(id: number, campos: Partial<Missao>) {
   try { localStorage.setItem(chave, texto); memoria = undefined; } catch { memoria = texto; }
   ouvintes.forEach(ouvinte => ouvinte());
 }
+
+
 
 

@@ -1,6 +1,6 @@
 # Balcão SQL
 
-Pratique SQL resolvendo oito missões com dados de uma loja fictícia. O DuckDB carrega os CSVs e roda as consultas no navegador. O progresso fica no armazenamento local do navegador.
+Pratique SQL resolvendo 18 missões com dados de uma loja fictícia. O DuckDB carrega os CSVs e roda as consultas no navegador. O progresso fica no armazenamento local do navegador.
 
 ## Rodar localmente
 
@@ -29,3 +29,12 @@ npm run build
 Importe o repositório em **Add New Project**, selecione o preset **Next.js** e use `npm run build` como comando de build. O projeto não precisa de variáveis de ambiente.
 
 Após o deploy, abra uma missão e execute uma consulta para confirmar o carregamento do DuckDB e dos CSVs.
+
+
+## Percurso de aprendizagem
+
+- **Fácil:** contagem, filtros, ordenação, agrupamento e tratamento de valores ausentes.
+- **Médio:** normalização, grupos filtrados com HAVING, primeira junção e deduplicação em CTE.
+- **Difícil:** métricas com datas e preços, junções externas, agregações condicionais, subconsultas e funções de janela.
+
+O catálogo apresenta os pré-requisitos antes dos desafios que os combinam. A numeração segue os IDs originais para preservar links e progresso salvo.
