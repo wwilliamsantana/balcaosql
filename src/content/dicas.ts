@@ -27,7 +27,7 @@ export const dicas = [
     "esqueleto": "SELECT telefone, COUNT(*) AS total FROM clientes\nGROUP BY ___ ___ COUNT(*) > ___;"
   },
   {
-    "raciocinio": "Tire duplicatas, converta datas e preços, some por mês.",
+    "raciocinio": "Comece pela tabela vendas. Converta data_venda em uma data, tentando os formatos AAAA-MM-DD e DD/MM/AAAA. Liste o ID da venda, a data convertida e o mês para conferir os dois formatos. Depois, junte as vendas aos itens sem duplicatas, converta os preços e some o faturamento por mês.",
     "comandos": "WITH, DISTINCT, TRY_STRPTIME, COALESCE, JOIN, MONTH, SUM",
     "esqueleto": "WITH itens AS (SELECT ___ * FROM itens_venda)\nSELECT MONTH(COALESCE(TRY_STRPTIME(v.data_venda, '___'),\n                      TRY_STRPTIME(v.data_venda, '___'))) AS mes,\n  SUM(i.quantidade * CAST(REPLACE(i.preco_unitario, ',', '.') AS DECIMAL(10,2))) AS faturamento\nFROM itens i JOIN vendas v USING (___) GROUP BY 1;"
   },
@@ -43,4 +43,5 @@ export const dicas = [
   },
   ...novosDesafios,
 ];
+
 
