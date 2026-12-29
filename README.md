@@ -31,9 +31,19 @@ Seu navegador guarda as consultas, as dicas abertas e as missões concluídas.
 
 ![Tela de uma missão com enunciado, dica, esquema das tabelas, editor SQL e resultado de uma consulta](docs/imagens/editor.jpg)
 
-## Por dentro do projeto
+## Tecnologias usadas
 
-Produtos, clientes, vendas e itens de venda são gerados com semente fixa. A base inclui preços com vírgula, datas em dois formatos e linhas duplicadas para exercitar a limpeza de dados. O DuckDB-WASM executa as consultas no navegador, e o CodeMirror fornece o editor SQL. A interface usa Next.js, TypeScript e Tailwind CSS.
+| Tecnologia | Papel no Balcão SQL |
+| --- | --- |
+| **Next.js (App Router)** | Organiza a página inicial, o catálogo e as rotas de cada missão. |
+| **TypeScript** | Define os tipos das missões, dos resultados SQL e do progresso salvo. |
+| **DuckDB-WASM** | Carrega os CSVs e executa SQL em um Web Worker no navegador. |
+| **CodeMirror 6** | Fornece o editor com destaque de sintaxe SQL, histórico de edição e atalho de execução. |
+| **Tailwind CSS e CSS** | Definem o layout responsivo, a paleta e os estados de foco. |
+| **Vitest** | Verifica as rotas e as regras do corretor, incluindo ordem, duplicatas e decimais. |
+| **Vercel** | Hospeda a versão publicada. |
+
+Os quatro CSVs são gerados com semente fixa. A base inclui preços com vírgula, datas em dois formatos e linhas duplicadas para praticar limpeza de dados. O progresso fica no armazenamento local do navegador.
 
 ### Rodar localmente
 
